@@ -64,3 +64,36 @@ I changed `while` to `if` and `notifyAll()` to `notify()`. All 20 test runs fini
 - `if` and `notify()` can cause problems depending on thread timing.
 
 I restored the correct implementation using `while` and `notifyAll()`.
+
+### Task 4: Thread Pools, Future and Virtual Threads
+
+**1. Prime Counting**
+
+I counted prime numbers below 4,000,000 using one thread and a thread pool with 16 chunks.
+
+| Method | Prime Count | Time |
+|---|---:|---:|
+| Single-threaded | 283,146 | 301 ms |
+| Thread pool (10 threads) | 283,146 | 82 ms |
+
+Both methods returned the same result. The thread pool was faster because it divided the work among multiple threads.
+
+**2. Fake Downloads**
+
+I tested 500 downloads using a fixed pool of 20 platform threads and virtual threads.
+
+| Method | Successful | Failed | Timeout | Time |
+|---|---:|---:|---:|---:|
+| Fixed pool | 489 | 10 | 1 | 5,094 ms |
+| Virtual threads | 489 | 10 | 1 | 1,014 ms |
+
+**3. Explanation**
+
+- `ExecutorService` manages and runs tasks.
+- `Callable` allows a task to return a result.
+- `Future` allows us to get the result later.
+- `ExecutionException` handles failed tasks.
+- `TimeoutException` handles tasks that take too long.
+- Virtual threads are lightweight and work well for tasks that spend time waiting, such as network downloads.
+
+All executors are closed automatically using try-with-resources.
