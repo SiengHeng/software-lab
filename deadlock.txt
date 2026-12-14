@@ -1,0 +1,199 @@
+2026-12-14 16:33:35
+Full thread dump OpenJDK 64-Bit Server VM (25.0.1 mixed mode, sharing):
+
+Threads class SMR info:
+_java_thread_list=0x00000077ea803520, length=19, elements={
+0x000000010565f210, 0x0000000105679c70, 0x00000077eb16c000, 0x00000077eb16c800,
+0x00000077eb16d000, 0x00000077eb16d800, 0x00000077eac99e00, 0x00000077eac9a800,
+0x00000077eb16e000, 0x00000077eb16e800, 0x00000077eb16f000, 0x00000077eb16f800,
+0x00000077eb180000, 0x00000077eb180800, 0x00000077eb181000, 0x00000077eb181800,
+0x00000077eb182000, 0x00000077eb182800, 0x00000077eb183000
+}
+
+"main" #3 [6403] prio=5 os_prio=31 cpu=15.69ms elapsed=55.40s tid=0x000000010565f210 nid=6403 in Object.wait()  [0x000000016b346000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.1/Native Method)
+	- waiting on <0x000000701061ae30> (a java.lang.Thread)
+	at java.lang.Object.wait(java.base@25.0.1/Object.java:389)
+	at java.lang.Thread.join(java.base@25.0.1/Thread.java:1887)
+	- locked <0x000000701061ae30> (a java.lang.Thread)
+	at java.lang.Thread.join(java.base@25.0.1/Thread.java:1963)
+	at edu.itc.se.lab01.task5.Bank.main(Bank.java:70)
+
+"Reference Handler" #14 [29443] daemon prio=10 os_prio=31 cpu=0.04ms elapsed=55.39s tid=0x0000000105679c70 nid=29443 waiting on condition  [0x000000016c4be000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@25.0.1/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@25.0.1/Reference.java:246)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@25.0.1/Reference.java:208)
+
+"Finalizer" #15 [28931] daemon prio=8 os_prio=31 cpu=0.02ms elapsed=55.39s tid=0x00000077eb16c000 nid=28931 in Object.wait()  [0x000000016c6ca000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.1/Native Method)
+	- waiting on <0x0000007010602358> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@25.0.1/Object.java:389)
+	at java.lang.Object.wait(java.base@25.0.1/Object.java:351)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@25.0.1/ReferenceQueue.java:137)
+	at java.lang.ref.ReferenceQueue.remove(java.base@25.0.1/ReferenceQueue.java:215)
+	- locked <0x0000007010602358> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@25.0.1/Finalizer.java:165)
+
+"Signal Dispatcher" #16 [28675] daemon prio=9 os_prio=31 cpu=0.28ms elapsed=55.39s tid=0x00000077eb16c800 nid=28675 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Service Thread" #17 [28419] daemon prio=9 os_prio=31 cpu=1.12ms elapsed=55.39s tid=0x00000077eb16d000 nid=28419 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Monitor Deflation Thread" #18 [25347] daemon prio=9 os_prio=31 cpu=3.99ms elapsed=55.39s tid=0x00000077eb16d800 nid=25347 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread0" #19 [28163] daemon prio=9 os_prio=31 cpu=1.88ms elapsed=55.39s tid=0x00000077eac99e00 nid=28163 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"C1 CompilerThread0" #22 [27651] daemon prio=9 os_prio=31 cpu=1.95ms elapsed=55.39s tid=0x00000077eac9a800 nid=27651 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"Notification Thread" #23 [26115] daemon prio=9 os_prio=31 cpu=0.01ms elapsed=55.39s tid=0x00000077eb16e000 nid=26115 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" #24 [27395] daemon prio=8 os_prio=31 cpu=0.04ms elapsed=55.39s tid=0x00000077eb16e800 nid=27395 in Object.wait()  [0x000000016d51e000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.1/Native Method)
+	- waiting on <0x0000007010613148> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@25.0.1/Object.java:389)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@25.0.1/ReferenceQueue.java:123)
+	at java.lang.ref.ReferenceQueue.remove(java.base@25.0.1/ReferenceQueue.java:201)
+	- locked <0x0000007010613148> (a java.lang.ref.ReferenceQueue$Lock)
+	at jdk.internal.ref.CleanerImpl.run(java.base@25.0.1/CleanerImpl.java:146)
+	at java.lang.Thread.runWith(java.base@25.0.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.1/Thread.java:1474)
+	at jdk.internal.misc.InnocuousThread.run(java.base@25.0.1/InnocuousThread.java:148)
+
+"transfer-0" #25 [26883] prio=5 os_prio=31 cpu=0.20ms elapsed=55.39s tid=0x00000077eb16f000 nid=26883 waiting for monitor entry  [0x000000016d72a000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at edu.itc.se.lab01.task5.Bank.transfer(Bank.java:34)
+	- waiting to lock <0x000000701061ac58> (a edu.itc.se.lab01.task5.Bank$Account)
+	- locked <0x000000701061ac40> (a edu.itc.se.lab01.task5.Bank$Account)
+	at edu.itc.se.lab01.task5.Bank.lambda$main$0(Bank.java:61)
+	at edu.itc.se.lab01.task5.Bank$$Lambda/0x000007f001040c00.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.1/Thread.java:1474)
+
+"transfer-1" #26 [32771] prio=5 os_prio=31 cpu=0.08ms elapsed=55.39s tid=0x00000077eb16f800 nid=32771 waiting for monitor entry  [0x000000016d936000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at edu.itc.se.lab01.task5.Bank.transfer(Bank.java:34)
+	- waiting to lock <0x000000701061ac40> (a edu.itc.se.lab01.task5.Bank$Account)
+	- locked <0x000000701061ac58> (a edu.itc.se.lab01.task5.Bank$Account)
+	at edu.itc.se.lab01.task5.Bank.lambda$main$0(Bank.java:61)
+	at edu.itc.se.lab01.task5.Bank$$Lambda/0x000007f001040c00.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.1/Thread.java:1474)
+
+"transfer-2" #27 [33027] prio=5 os_prio=31 cpu=0.08ms elapsed=55.39s tid=0x00000077eb180000 nid=33027 waiting for monitor entry  [0x000000016db42000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at edu.itc.se.lab01.task5.Bank.transfer(Bank.java:34)
+	- waiting to lock <0x000000701061ac58> (a edu.itc.se.lab01.task5.Bank$Account)
+	- locked <0x000000701061ac10> (a edu.itc.se.lab01.task5.Bank$Account)
+	at edu.itc.se.lab01.task5.Bank.lambda$main$0(Bank.java:61)
+	at edu.itc.se.lab01.task5.Bank$$Lambda/0x000007f001040c00.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.1/Thread.java:1474)
+
+"transfer-3" #28 [33539] prio=5 os_prio=31 cpu=0.07ms elapsed=55.39s tid=0x00000077eb180800 nid=33539 waiting for monitor entry  [0x000000016dd4e000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at edu.itc.se.lab01.task5.Bank.transfer(Bank.java:33)
+	- waiting to lock <0x000000701061ac28> (a edu.itc.se.lab01.task5.Bank$Account)
+	at edu.itc.se.lab01.task5.Bank.lambda$main$0(Bank.java:61)
+	at edu.itc.se.lab01.task5.Bank$$Lambda/0x000007f001040c00.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.1/Thread.java:1474)
+
+"transfer-4" #29 [42755] prio=5 os_prio=31 cpu=0.06ms elapsed=55.39s tid=0x00000077eb181000 nid=42755 waiting for monitor entry  [0x000000016df5a000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at edu.itc.se.lab01.task5.Bank.transfer(Bank.java:34)
+	- waiting to lock <0x000000701061ac10> (a edu.itc.se.lab01.task5.Bank$Account)
+	- locked <0x000000701061ac28> (a edu.itc.se.lab01.task5.Bank$Account)
+	at edu.itc.se.lab01.task5.Bank.lambda$main$0(Bank.java:61)
+	at edu.itc.se.lab01.task5.Bank$$Lambda/0x000007f001040c00.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.1/Thread.java:1474)
+
+"transfer-5" #30 [33795] prio=5 os_prio=31 cpu=0.05ms elapsed=55.39s tid=0x00000077eb181800 nid=33795 waiting for monitor entry  [0x000000016e166000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at edu.itc.se.lab01.task5.Bank.transfer(Bank.java:33)
+	- waiting to lock <0x000000701061ac58> (a edu.itc.se.lab01.task5.Bank$Account)
+	at edu.itc.se.lab01.task5.Bank.lambda$main$0(Bank.java:61)
+	at edu.itc.se.lab01.task5.Bank$$Lambda/0x000007f001040c00.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.1/Thread.java:1474)
+
+"transfer-6" #31 [42243] prio=5 os_prio=31 cpu=0.04ms elapsed=55.39s tid=0x00000077eb182000 nid=42243 waiting for monitor entry  [0x000000016e372000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at edu.itc.se.lab01.task5.Bank.transfer(Bank.java:33)
+	- waiting to lock <0x000000701061ac40> (a edu.itc.se.lab01.task5.Bank$Account)
+	at edu.itc.se.lab01.task5.Bank.lambda$main$0(Bank.java:61)
+	at edu.itc.se.lab01.task5.Bank$$Lambda/0x000007f001040c00.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.1/Thread.java:1474)
+
+"transfer-7" #32 [41731] prio=5 os_prio=31 cpu=0.06ms elapsed=55.39s tid=0x00000077eb182800 nid=41731 waiting for monitor entry  [0x000000016e57e000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at edu.itc.se.lab01.task5.Bank.transfer(Bank.java:33)
+	- waiting to lock <0x000000701061ac10> (a edu.itc.se.lab01.task5.Bank$Account)
+	at edu.itc.se.lab01.task5.Bank.lambda$main$0(Bank.java:61)
+	at edu.itc.se.lab01.task5.Bank$$Lambda/0x000007f001040c00.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.1/Thread.java:1474)
+
+"Attach Listener" #33 [30227] daemon prio=9 os_prio=31 cpu=0.46ms elapsed=0.11s tid=0x00000077eb183000 nid=30227 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"VM Thread" os_prio=31 cpu=0.56ms elapsed=55.40s tid=0x00000077eb0cd800 nid=19971 runnable  
+
+"VM Periodic Task Thread" os_prio=31 cpu=0.37ms elapsed=55.40s tid=0x00000077eb0cd400 nid=20751 waiting on condition  
+
+"G1 Service" os_prio=31 cpu=1.62ms elapsed=55.40s tid=0x00000077eb0c4000 nid=21251 runnable  
+
+"G1 Refine#0" os_prio=31 cpu=0.01ms elapsed=55.40s tid=0x000000010566d740 nid=21507 runnable  
+
+"G1 Conc#0" os_prio=31 cpu=0.01ms elapsed=55.40s tid=0x000000010566a7e0 nid=12291 runnable  
+
+"G1 Main Marker" os_prio=31 cpu=0.01ms elapsed=55.40s tid=0x0000000105669cc0 nid=11779 runnable  
+
+"GC Thread#0" os_prio=31 cpu=0.01ms elapsed=55.40s tid=0x0000000105668c20 nid=11523 runnable  
+
+JNI global refs: 6, weak refs: 0
+
+
+Found one Java-level deadlock:
+=============================
+"transfer-0":
+  waiting to lock monitor 0x00000077eacc6760 (object 0x000000701061ac58, a edu.itc.se.lab01.task5.Bank$Account),
+  which is held by "transfer-1"
+
+"transfer-1":
+  waiting to lock monitor 0x00000077eacc6840 (object 0x000000701061ac40, a edu.itc.se.lab01.task5.Bank$Account),
+  which is held by "transfer-0"
+
+Java stack information for the threads listed above:
+===================================================
+"transfer-0":
+	at edu.itc.se.lab01.task5.Bank.transfer(Bank.java:34)
+	- waiting to lock <0x000000701061ac58> (a edu.itc.se.lab01.task5.Bank$Account)
+	- locked <0x000000701061ac40> (a edu.itc.se.lab01.task5.Bank$Account)
+	at edu.itc.se.lab01.task5.Bank.lambda$main$0(Bank.java:61)
+	at edu.itc.se.lab01.task5.Bank$$Lambda/0x000007f001040c00.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.1/Thread.java:1474)
+"transfer-1":
+	at edu.itc.se.lab01.task5.Bank.transfer(Bank.java:34)
+	- waiting to lock <0x000000701061ac40> (a edu.itc.se.lab01.task5.Bank$Account)
+	- locked <0x000000701061ac58> (a edu.itc.se.lab01.task5.Bank$Account)
+	at edu.itc.se.lab01.task5.Bank.lambda$main$0(Bank.java:61)
+	at edu.itc.se.lab01.task5.Bank$$Lambda/0x000007f001040c00.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.1/Thread.java:1474)
+
+Found 1 deadlock.
+

@@ -97,3 +97,81 @@ I tested 500 downloads using a fixed pool of 20 platform threads and virtual thr
 - Virtual threads are lightweight and work well for tasks that spend time waiting, such as network downloads.
 
 All executors are closed automatically using try-with-resources.
+
+## Task 5: Diagnosing a Deadlock and Shutting Down Gracefully
+
+### 1. Reproducing the deadlock
+
+In `Bank.java`, the transfer method locks the source account first and the destination account second. Different threads can acquire these locks in opposite orders, causing a circular wait.
+
+I ran the program and used `jps -l` to find its process ID. Then I used `jstack` to capture the thread dump.
+
+The `deadlock.txt` file contains the message:
+
+```text
+Found one Java-level deadlock:
+```
+
+The report showed that `transfer-0` and `transfer-1` were waiting for locks held by each other.
+
+### 2. Deadlock watchdog
+
+I added a daemon watchdog thread using `ManagementFactory.getThreadMXBean().findDeadlockedThreads()`.
+
+The watchdog checks for deadlocked threads every second and prints their names when a deadlock is detected.
+
+Example:
+
+```text
+[watchdog] DEADLOCK detected between:
+ - transfer-0
+ - transfer-2
+ - transfer-1
+```
+
+### 3. Fix A: OrderedBank
+
+I created `OrderedBank.java` to prevent deadlocks.
+
+The program always locks the account with the smaller ID first, followed by the account with the larger ID. This prevents circular waiting.
+
+Test result:
+
+```text
+transfers=800000 total=4000 (expected 4000) in 56 ms
+```
+
+### 4. Fix B: TryLockBank
+
+I created `TryLockBank.java` using `ReentrantLock`.
+
+The program uses `tryLock(10, MILLISECONDS)` to acquire both account locks. If a lock cannot be acquired, it releases any acquired lock and retries after a random back-off.
+
+Test result:
+
+```text
+transfers=800000 retries=0 total=4000 (expected 4000) in 63 ms
+```
+
+No retries were needed during this run because all lock attempts succeeded.
+
+### 5. Graceful shutdown
+
+I created `GracefulBank.java` to demonstrate cooperative thread cancellation.
+
+Eight worker threads continuously transfer money while checking their interrupt status. After two seconds, the main thread interrupts all workers and waits for them to finish.
+
+The workers restore their interrupt flag when an `InterruptedException` occurs.
+
+Test result:
+
+```text
+[main] interrupting 8 workers after 2000 ms
+all workers stopped=true total=4000 (expected 4000)
+```
+
+All eight workers stopped successfully, and the total account balance remained 4,000.
+
+### Conclusion
+
+I learned how deadlocks happen through circular waiting and how to detect them using `jstack` and a watchdog thread. I also learned two ways to prevent deadlocks: consistent lock ordering and `tryLock()`. Finally, I practiced stopping threads safely using interruption.
