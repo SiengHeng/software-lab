@@ -49,3 +49,18 @@ threads update the same counter.
 
 The other four implementations fix this problem.
 LongAdder was the fastest in my tests.
+
+### Task 3: Producer-Consumer
+
+I created a bounded buffer using `ArrayDeque` with a fixed capacity of 5. Two producers create 100 orders, and three consumers process them.
+
+I also tested Java's built-in `ArrayBlockingQueue`. Both implementations processed all 100 orders successfully.
+
+**Experiment:**
+I changed `while` to `if` and `notifyAll()` to `notify()`. All 20 test runs finished successfully, but this does not guarantee the code is safe.
+
+- `while` checks the condition again after waking up.
+- `notifyAll()` wakes all waiting threads.
+- `if` and `notify()` can cause problems depending on thread timing.
+
+I restored the correct implementation using `while` and `notifyAll()`.
